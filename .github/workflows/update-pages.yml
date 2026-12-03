@@ -60,10 +60,31 @@ jobs:
             fi
             sleep 1
           done
+
           for file in ControllerBuddy-Profiles/*.json
           do
-            xvfb-run -a -s '-screen 0 1024x768x24' ControllerBuddy -skipMessageDialogs -profile "$file" -export "ControllerBuddy-Pages/profiles/$(basename "$file" .json).html" || exit 1
+            output="ControllerBuddy-Pages/profiles/$(basename "$file" .json).html"
+            attempt=1
+            until xvfb-run -a -s '-screen 0 1024x768x24' ControllerBuddy -skipMessageDialogs -profile "$file" -export "$output"
+            do
+              if [ "$attempt" -ge 3 ]
+              then
+                echo "::error::Giving up on $file after $attempt attempts"
+                exit 1
+              fi
+              attempt=$((attempt + 1))
+            done
           done
+
+          for file in ControllerBuddy-Profiles/*.json
+          do
+            if [ ! -s "ControllerBuddy-Pages/profiles/$(basename "$file" .json).html" ]
+            then
+              echo "::error::Missing visualization for $file"
+              exit 1
+            fi
+          done
+
           xvfb-run -a -s '-screen 0 1024x768x24' ControllerBuddy -quit
       - name: Commit Files
         working-directory: ControllerBuddy-Pages
