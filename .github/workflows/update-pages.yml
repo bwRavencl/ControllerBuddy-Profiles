@@ -67,9 +67,12 @@ jobs:
           xvfb-run -a -s '-screen 0 1024x768x24' ControllerBuddy -quit
       - name: Commit Files
         working-directory: ControllerBuddy-Pages
+        env:
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
         run: |
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git config user.name 'github-actions[bot]'
           git add profiles
           if git diff --cached --quiet
           then
