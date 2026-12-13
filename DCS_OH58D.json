@@ -161,7 +161,7 @@
             "type": "de.bwravencl.controllerbuddy.input.action.AxisToButtonAction",
             "data": {
               "maxAxisValue": 1.0,
-              "minAxisValue": -0.25,
+              "minAxisValue": 0.0,
               "buttonId": 0,
               "delay": 0,
               "activation": "WHILE_PRESSED",
@@ -174,7 +174,7 @@
             "type": "de.bwravencl.controllerbuddy.input.action.AxisToButtonAction",
             "data": {
               "maxAxisValue": 1.0,
-              "minAxisValue": 0.5,
+              "minAxisValue": 0.9,
               "buttonId": 1,
               "delay": 0,
               "activation": "WHILE_PRESSED",
@@ -947,6 +947,19 @@
             }
           }
         ],
+        "4": [
+          {
+            "type": "de.bwravencl.controllerbuddy.input.action.ButtonToButtonAction",
+            "data": {
+              "buttonId": 24,
+              "delay": 0,
+              "activation": "WHILE_PRESSED",
+              "minActivationInterval": 0,
+              "maxActivationInterval": 0,
+              "description": "MMS Sensor Select TV/TIS / HOG Menu - Back"
+            }
+          }
+        ],
         "11": [
           {
             "type": "de.bwravencl.controllerbuddy.input.action.ButtonToButtonAction",
@@ -1186,6 +1199,17 @@
         ],
         "9": [
           {
+            "type": "de.bwravencl.controllerbuddy.input.action.ButtonToButtonAction",
+            "data": {
+              "buttonId": 25,
+              "delay": 1000,
+              "activation": "WHILE_PRESSED",
+              "minActivationInterval": 0,
+              "maxActivationInterval": 0,
+              "description": "Land"
+            }
+          },
+          {
             "type": "de.bwravencl.controllerbuddy.input.action.ButtonToKeyAction",
             "data": {
               "delay": 0,
@@ -1197,7 +1221,7 @@
                   "L Alt"
                 ]
               },
-              "activation": "ON_PRESS",
+              "activation": "ON_RELEASE",
               "minActivationInterval": 0,
               "maxActivationInterval": 0,
               "description": "Perform Hover"
@@ -1287,7 +1311,7 @@
               "activation": "WHILE_PRESSED",
               "minActivationInterval": 0,
               "maxActivationInterval": 0,
-              "description": "Throttle Idle Release Switch - DEPRESS"
+              "description": "Throttle Idle Release Switch"
             }
           }
         ]

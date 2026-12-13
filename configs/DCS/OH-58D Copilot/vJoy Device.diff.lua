@@ -110,7 +110,7 @@ local diff = {
 				[1] = {
 					["filter"] = {
 						["curvature"] = {
-							[1] = 0.25,
+							[1] = 0.5,
 						},
 						["deadzone"] = 0.12,
 						["hardwareDetent"] = false,
@@ -131,7 +131,7 @@ local diff = {
 				[1] = {
 					["filter"] = {
 						["curvature"] = {
-							[1] = 0.25,
+							[1] = 0.5,
 						},
 						["deadzone"] = 0.12,
 						["hardwareDetent"] = false,
@@ -171,7 +171,7 @@ local diff = {
 					["key"] = "JOY_BTN20",
 				},
 			},
-			["name"] = "Throttle Idle Release Switch - DEPRESS",
+			["name"] = "Throttle Idle Release Switch",
 		},
 		["d3018pnilu3018cd22vd1vpnilvu0"] = {
 			["added"] = {
@@ -189,6 +189,22 @@ local diff = {
 			},
 			["name"] = "MMS FOV - Narrow Toggle Down 2x > 4x / HOG Menu Item Scroll Down",
 		},
+		["d3039pnilu3039cd22vd1vpnilvu0"] = {
+			["added"] = {
+				[1] = {
+					["key"] = "JOY_BTN25",
+				},
+			},
+			["name"] = "MMS Sensor Select TV/TIS / HOG Menu - Back",
+		},
+		["d3060pnilu3060cd18vd1vpnilvu0"] = {
+			["added"] = {
+				[1] = {
+					["key"] = "JOY_BTN26",
+				},
+			},
+			["name"] = "Land",
+		},
 		["d3101pnilu3101cd42vd1vpnilvu0"] = {
 			["added"] = {
 				[1] = {
@@ -196,22 +212,6 @@ local diff = {
 				},
 			},
 			["name"] = "Force Trim - Interrupt",
-		},
-		["dnilp3007u3007cd2vdnilvp-0.005vu0"] = {
-			["added"] = {
-				[1] = {
-					["key"] = "JOY_BTN5",
-				},
-			},
-			["name"] = "Throttle - DECREASE",
-		},
-		["dnilp3007u3007cd2vdnilvp0.005vu0"] = {
-			["added"] = {
-				[1] = {
-					["key"] = "JOY_BTN4",
-				},
-			},
-			["name"] = "Throttle - INCREASE",
 		},
 	},
 }

@@ -123,22 +123,6 @@ local diff = {
 			},
 			["name"] = "PTT (VOIP Intercom)",
 		},
-		["d3001pnilu3001cd5vd-1vpnilvu0"] = {
-			["added"] = {
-				[1] = {
-					["key"] = "JOY_BTN8",
-				},
-			},
-			["name"] = "Engine RPM Trim - DECREASE",
-		},
-		["d3002pnilu3002cd5vd1vpnilvu0"] = {
-			["added"] = {
-				[1] = {
-					["key"] = "JOY_BTN7",
-				},
-			},
-			["name"] = "Engine RPM Trim - INCREASE",
-		},
 		["d3007pnilu3007cd12vd-1vpnilvu0"] = {
 			["added"] = {
 				[1] = {
@@ -169,7 +153,7 @@ local diff = {
 					["key"] = "JOY_BTN20",
 				},
 			},
-			["name"] = "Throttle Idle Release Switch - DEPRESS",
+			["name"] = "Throttle Idle Release Switch",
 		},
 		["d3011pnilu3011cd36vd1vpnilvu0"] = {
 			["added"] = {
@@ -219,6 +203,14 @@ local diff = {
 			},
 			["name"] = "IZLID [Gun Laser]",
 		},
+		["d3060pnilu3060cd18vd1vpnilvu0"] = {
+			["added"] = {
+				[1] = {
+					["key"] = "JOY_BTN26",
+				},
+			},
+			["name"] = "Land",
+		},
 		["d3101pnilu3101cd42vd1vpnilvu0"] = {
 			["added"] = {
 				[1] = {
@@ -251,7 +243,23 @@ local diff = {
 			},
 			["name"] = "BOB UP Button",
 		},
-		["dnilp3007u3007cd2vdnilvp-0.005vu0"] = {
+		["dnilp3003unilcd5vdnilvp-1vunil"] = {
+			["added"] = {
+				[1] = {
+					["key"] = "JOY_BTN8",
+				},
+			},
+			["name"] = "Engine RPM Trim - DECREASE",
+		},
+		["dnilp3003unilcd5vdnilvp1vunil"] = {
+			["added"] = {
+				[1] = {
+					["key"] = "JOY_BTN7",
+				},
+			},
+			["name"] = "Engine RPM Trim - INCREASE",
+		},
+		["dnilp3007unilcd2vdnilvp-0.005vunil"] = {
 			["added"] = {
 				[1] = {
 					["key"] = "JOY_BTN5",
@@ -259,29 +267,13 @@ local diff = {
 			},
 			["name"] = "Throttle - DECREASE",
 		},
-		["dnilp3007u3007cd2vdnilvp0.005vu0"] = {
+		["dnilp3007unilcd2vdnilvp0.005vunil"] = {
 			["added"] = {
 				[1] = {
 					["key"] = "JOY_BTN4",
 				},
 			},
 			["name"] = "Throttle - INCREASE",
-		},
-		["dnilp3009u3009cd12vdnilvp0.2vu0"] = {
-			["added"] = {
-				[1] = {
-					["key"] = "JOY_BTN15",
-				},
-			},
-			["name"] = "SCAS Heading Hold Switch - TRIM LEFT",
-		},
-		["dnilp3010u3010cd12vdnilvp0.2vu0"] = {
-			["added"] = {
-				[1] = {
-					["key"] = "JOY_BTN16",
-				},
-			},
-			["name"] = "SCAS Heading Hold Switch - TRIM RIGHT",
 		},
 	},
 }
