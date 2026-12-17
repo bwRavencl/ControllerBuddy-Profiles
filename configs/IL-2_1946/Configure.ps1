@@ -252,23 +252,32 @@ AXE_Y JoystickDevice0=elevator
 AXE_Z JoystickDevice0=-power
 '@
 
-Set-Variable GameServiceGamesCooperativeRegistryKey -Option Constant -Value ('HKLM:\Software' + ($(if ([Environment]::Is64BitOperatingSystem) { '\WOW6432Node' } else { '' })) + '\Ubi Soft\Game Service Games')
-Set-Variable PfCooperativeRegistryKey -Option Constant -Value "$GameServiceGamesCooperativeRegistryKey\PF_COOPERATIVE"
-Set-Variable PfDogfightRegistryKey -Option Constant -Value "$GameServiceGamesCooperativeRegistryKey\PF_DOGFIGHT"
+Set-Variable UbiSoftGameServiceGamesSubKey -Option Constant -Value ($(if ([Environment]::Is64BitOperatingSystem) { '\WOW6432Node' } else { '' }) + '\Ubi Soft\Game Service Games')
+Set-Variable HklmSoftwareKey -Option Constant -Value 'HKLM:\Software'
+Set-Variable VirtualStoreSoftwareKey -Option Constant -Value 'HKCU:\Software\Classes\VirtualStore\MACHINE\SOFTWARE'
 Set-Variable DirectoryRegistryValue -Option Constant -Value directory
 
-$gsDataDir = Get-ItemPropertyValue -Path $PfCooperativeRegistryKey -Name $DirectoryRegistryValue -ErrorAction Ignore
-
-if ($null -eq $gsDataDir) {
-    $gsDataDir = Get-ItemPropertyValue -Path $PfDogfightRegistryKey -Name $DirectoryRegistryValue -ErrorAction Ignore
+$registryKeys = foreach ($root in $HklmSoftwareKey, $VirtualStoreSoftwareKey) {
+    foreach ($game in 'PF_COOPERATIVE', 'PF_DOGFIGHT') {
+        "$root$UbiSoftGameServiceGamesSubKey\$game"
+    }
 }
 
-if ($null -eq $gsDataDir) {
-    Write-Output "Error: IL-2 1946 registry values '$PfCooperativeRegistryKey\$DirectoryRegistryValue' and '$PfDogfightRegistryKey\$DirectoryRegistryValue' do not exist"
+$gsDataDir = $null
+foreach ($registryKey in $registryKeys) {
+    $gsDataDir = Get-ItemPropertyValue -Path $registryKey -Name $DirectoryRegistryValue -ErrorAction Ignore
+    if (-not [string]::IsNullOrWhiteSpace($gsDataDir)) {
+        break
+    }
+}
+
+if ([string]::IsNullOrWhiteSpace($gsDataDir)) {
+    $checked = ($registryKeys | ForEach-Object { "'$_\$DirectoryRegistryValue'" }) -join ', '
+    Write-Output "Error: IL-2 1946 registry values do not exist, checked: $checked"
     Exit 1
-} else {
-    $il2Dir = $gsDataDir.TrimEnd('\GSData')
 }
+
+$il2Dir = $gsDataDir -replace '\\GSData\\?$', ''
 
 if (-not (Test-Path $il2Dir -PathType Container)) {
     Write-Output "Error: IL-2 1946 directory '$il2Dir' does not exist"
