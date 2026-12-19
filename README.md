@@ -101,8 +101,6 @@ ControllerBuddy-Profiles makes use of these awesome software technologies and li
 
 - [PowerShell](https://microsoft.com/PowerShell)
 - [SharpDX](https://github.com/sharpdx/SharpDX)
-- [SharpGenTools](https://github.com/SharpGenTools/SharpGenTools)
-- [Vortice.Windows](https://github.com/amerkoleci/Vortice.Windows)
 
 ## ⚖️ License
 
