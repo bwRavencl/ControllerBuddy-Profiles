@@ -28,6 +28,13 @@
         "toggle": false
       }
     ],
+    "4": [
+      {
+        "delay": 1000,
+        "modeUuid": "8c686da4-5b19-42e5-b78b-6482eadb556c",
+        "toggle": true
+      }
+    ],
     "6": [
       {
         "delay": 0,
@@ -66,15 +73,15 @@
     "12": [
       {
         "delay": 0,
-        "modeUuid": "a8a23ec5-1d4b-49ec-acdd-349621aab62e",
-        "toggle": false
+        "modeUuid": "a913a03f-b235-4471-84ff-448ebfdd2700",
+        "toggle": true
       }
     ],
     "14": [
       {
         "delay": 0,
-        "modeUuid": "8c686da4-5b19-42e5-b78b-6482eadb556c",
-        "toggle": true
+        "modeUuid": "a8a23ec5-1d4b-49ec-acdd-349621aab62e",
+        "toggle": false
       }
     ]
   },
@@ -150,33 +157,31 @@
         ],
         "4": [
           {
-            "type": "de.bwravencl.controllerbuddy.input.action.AxisToAxisAction",
+            "type": "de.bwravencl.controllerbuddy.input.action.AxisToButtonAction",
             "data": {
-              "deadZone": 0.0,
-              "exponent": 1.0,
-              "initialValue": 0.0,
-              "maxValue": 1.0,
-              "minValue": -1.0,
-              "useRawValue": false,
-              "virtualAxis": "S0",
-              "invert": false,
-              "description": "Wheel brake Left (analog)"
+              "maxAxisValue": 1.0,
+              "minAxisValue": 0.5,
+              "buttonId": 39,
+              "delay": 0,
+              "activation": "WHILE_PRESSED",
+              "minActivationInterval": 0,
+              "maxActivationInterval": 0,
+              "description": "Wheel brake Left"
             }
           }
         ],
         "5": [
           {
-            "type": "de.bwravencl.controllerbuddy.input.action.AxisToAxisAction",
+            "type": "de.bwravencl.controllerbuddy.input.action.AxisToButtonAction",
             "data": {
-              "deadZone": 0.0,
-              "exponent": 1.0,
-              "initialValue": 0.0,
-              "maxValue": 1.0,
-              "minValue": -1.0,
-              "useRawValue": false,
-              "virtualAxis": "S1",
-              "invert": false,
-              "description": "Wheel brake Right (analog)"
+              "maxAxisValue": 1.0,
+              "minAxisValue": 0.5,
+              "buttonId": 40,
+              "delay": 0,
+              "activation": "WHILE_PRESSED",
+              "minActivationInterval": 0,
+              "maxActivationInterval": 0,
+              "description": "Wheel brake Right"
             }
           }
         ]
@@ -242,25 +247,6 @@
           {
             "type": "de.bwravencl.controllerbuddy.input.action.ButtonToKeyAction",
             "data": {
-              "delay": 1000,
-              "keystroke": {
-                "keyCodes": [
-                  "W"
-                ],
-                "modifierCodes": [
-                  "L Ctrl",
-                  "L Alt"
-                ]
-              },
-              "activation": "WHILE_PRESSED",
-              "minActivationInterval": 0,
-              "maxActivationInterval": 0,
-              "description": "Wheel brake Parking"
-            }
-          },
-          {
-            "type": "de.bwravencl.controllerbuddy.input.action.ButtonToKeyAction",
-            "data": {
               "delay": 0,
               "keystroke": {
                 "keyCodes": [
@@ -279,19 +265,14 @@
         ],
         "9": [
           {
-            "type": "de.bwravencl.controllerbuddy.input.action.ButtonToKeyAction",
+            "type": "de.bwravencl.controllerbuddy.input.action.ButtonToButtonAction",
             "data": {
+              "buttonId": 12,
               "delay": 0,
-              "keystroke": {
-                "keyCodes": [
-                  "T"
-                ],
-                "modifierCodes": []
-              },
               "activation": "WHILE_PRESSED",
               "minActivationInterval": 0,
               "maxActivationInterval": 0,
-              "description": "Trim Button - press"
+              "description": "Cyclic Grip, CD REL Button"
             }
           }
         ],
@@ -587,19 +568,6 @@
               "description": "Command Engineer to Raise Ramp to Next Stage"
             }
           }
-        ],
-        "6": [
-          {
-            "type": "de.bwravencl.controllerbuddy.input.action.ButtonToButtonAction",
-            "data": {
-              "buttonId": 12,
-              "delay": 0,
-              "activation": "WHILE_PRESSED",
-              "minActivationInterval": 0,
-              "maxActivationInterval": 0,
-              "description": "Cyclic Grip, CD REL Button"
-            }
-          }
         ]
       },
       "description": "Cargo",
@@ -637,6 +605,80 @@
       },
       "description": "Countermeasure",
       "uuid": "2eb772d9-327d-476a-9414-7219b2b8677f"
+    },
+    {
+      "axisToActionsMap": {
+        "0": [
+          {
+            "type": "de.bwravencl.controllerbuddy.input.action.AxisToRelativeAxisAction",
+            "data": {
+              "detentValue": 0.0,
+              "hapticFeedback": true,
+              "maxRelativeSpeed": 1.5,
+              "deadZone": 0.3,
+              "exponent": 3.0,
+              "initialValue": 0.0,
+              "maxValue": 1.0,
+              "minValue": -1.0,
+              "useRawValue": false,
+              "virtualAxis": "S0",
+              "invert": false,
+              "description": "Steering Control Knob - AXIS"
+            }
+          }
+        ]
+      },
+      "buttonToActionsMap": {
+        "0": [
+          {
+            "type": "de.bwravencl.controllerbuddy.input.action.ButtonToButtonAction",
+            "data": {
+              "buttonId": 41,
+              "delay": 0,
+              "activation": "WHILE_PRESSED",
+              "minActivationInterval": 0,
+              "maxActivationInterval": 0,
+              "description": "Steering SWIVEL Switch - move BACKWARD"
+            }
+          }
+        ],
+        "3": [
+          {
+            "type": "de.bwravencl.controllerbuddy.input.action.ButtonToButtonAction",
+            "data": {
+              "buttonId": 42,
+              "delay": 0,
+              "activation": "WHILE_PRESSED",
+              "minActivationInterval": 0,
+              "maxActivationInterval": 0,
+              "description": "Steering SWIVEL Switch - move FORWARD"
+            }
+          }
+        ],
+        "6": [
+          {
+            "type": "de.bwravencl.controllerbuddy.input.action.ButtonToKeyAction",
+            "data": {
+              "delay": 0,
+              "keystroke": {
+                "keyCodes": [
+                  "W"
+                ],
+                "modifierCodes": [
+                  "L Alt",
+                  "L Ctrl"
+                ]
+              },
+              "activation": "WHILE_PRESSED",
+              "minActivationInterval": 0,
+              "maxActivationInterval": 0,
+              "description": "Wheel brake Parking"
+            }
+          }
+        ]
+      },
+      "description": "Ground",
+      "uuid": "a913a03f-b235-4471-84ff-448ebfdd2700"
     },
     {
       "axisToActionsMap": {},
@@ -1318,7 +1360,7 @@
         ]
       },
       "buttonToActionsMap": {
-        "4": [
+        "13": [
           {
             "type": "de.bwravencl.controllerbuddy.input.action.ButtonToButtonAction",
             "data": {
@@ -1331,7 +1373,7 @@
             }
           }
         ],
-        "6": [
+        "14": [
           {
             "type": "de.bwravencl.controllerbuddy.input.action.ButtonToButtonAction",
             "data": {
@@ -1547,6 +1589,12 @@
       "inverted": false,
       "orientation": "VERTICAL",
       "style": "SOLID"
+    },
+    "S0": {
+      "color": -16777216,
+      "inverted": false,
+      "orientation": "HORIZONTAL",
+      "style": "LINE"
     }
   }
 }
