@@ -238,7 +238,7 @@ local diff = {
 					["key"] = "JOY_BTN7",
 				},
 			},
-			["name"] = "Radar Target Elevation Knob (ΔH) - cycle(CCW/Decrease)",
+			["name"] = "Radar Target Elevation Select Knob (ΔH) - cycle(CCW/Decrease)",
 		},
 		["d3026pnilunilcd15vd1vpnilvunil"] = {
 			["added"] = {
@@ -246,7 +246,7 @@ local diff = {
 					["key"] = "JOY_BTN6",
 				},
 			},
-			["name"] = "Radar Target Elevation Knob (ΔH) - cycle(CW/Increase)",
+			["name"] = "Radar Target Elevation Select Knob (ΔH) - cycle(CW/Increase)",
 		},
 		["d3027pnilu3027cd35vd1vpnilvu0"] = {
 			["added"] = {
