@@ -274,21 +274,21 @@ foreach ($registryKey in $registryKeys) {
 if ([string]::IsNullOrWhiteSpace($gsDataDir)) {
     $checked = ($registryKeys | ForEach-Object { "'$_\$DirectoryRegistryValue'" }) -join ', '
     Write-Output "Error: IL-2 1946 registry values do not exist, checked: $checked"
-    Exit 1
+    exit 1
 }
 
 $il2Dir = $gsDataDir -replace '\\GSData\\?$', ''
 
 if (-not (Test-Path $il2Dir -PathType Container)) {
     Write-Output "Error: IL-2 1946 directory '$il2Dir' does not exist"
-    Exit 1
+    exit 1
 }
 
 $confIniFile = Join-Path $il2Dir conf.ini
 
 if (-not (Test-Path $confIniFile -PathType Leaf)) {
     Write-Output "Error: IL-2 1946 config file '$confIniFile' does not exist"
-    Exit 1
+    exit 1
 }
 
 $confIniContent = Get-Content -Raw $confIniFile
@@ -319,17 +319,20 @@ function Update-SectionContent {
 
         if ($PSCmdlet.ShouldProcess($SectionTitle, 'Update existing section')) {
             $updatedContent = [regex]::Replace($FileContent, $pattern, $replacement)
-        } else {
+        }
+        else {
             return $FileContent
         }
-    } else {
+    }
+    else {
         if (-not $PSCmdlet.ShouldProcess($SectionTitle, 'Add new section')) {
             return $FileContent
         }
 
         if ($FileContent -notmatch '\S') {
             $updatedContent = "[$SectionTitle]`r`n$SectionContent`r`n"
-        } else {
+        }
+        else {
             $updatedContent = $FileContent.TrimEnd() + "`r`n"
             if ($AddEmptyLineBetweenSections) {
                 $updatedContent += "`r`n"
@@ -348,22 +351,23 @@ $confIniContent = Update-SectionContent -FileContent $confIniContent -SectionTit
 try {
     Set-Content -Path $confIniFile -Value $confIniContent
     Write-Output "Wrote file: $confIniFile"
-} catch {
+}
+catch {
     Write-Output "Error: Could not write file: $confIniFile"
-    Exit 1
+    exit 1
 }
 
 $usersDir = Join-Path $il2Dir Users
 
 if (-not (Test-Path $usersDir -PathType Container)) {
     Write-Output "Error: IL-2 1946 users directory '$usersDir' does not exist"
-    Exit 1
+    exit 1
 }
 
 $userDirs = Get-ChildItem -Path $usersDir -Directory
 if ($userDirs.Count -eq 0) {
     Write-Output "Error: IL-2 1946 'Users' directory is empty"
-    Exit 1
+    exit 1
 }
 
 $userDirs | ForEach-Object {
@@ -371,7 +375,7 @@ $userDirs | ForEach-Object {
 
     if (-not (Test-Path $settingsIniFile -PathType Leaf)) {
         Write-Output "Error: IL-2 1946 settings file '$settingsIniFile' does not exist"
-        Exit 1
+        exit 1
     }
 
     $settingsIniContent = Get-Content -Raw $settingsIniFile
@@ -390,11 +394,12 @@ $userDirs | ForEach-Object {
     try {
         Set-Content -Path $settingsIniFile -Value $settingsIniContent
         Write-Output "Wrote file: $settingsIniFile"
-    } catch {
+    }
+    catch {
         Write-Output "Error: Could not write file: $settingsIniFile"
-        Exit 1
+        exit 1
     }
 }
 
 Write-Output "`nIL-2 1946 is now fully configured!"
-Exit 0
+exit 0

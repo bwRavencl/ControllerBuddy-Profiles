@@ -25,31 +25,33 @@ VIEW_TARGET {{00000000-0000-0000-0000-000000000000}} 00000000
 $steamModule = Join-Path $PSScriptRoot ..\.lib\Steam
 try {
     Import-Module -Name $steamModule -ErrorAction Stop
-} catch {
+}
+catch {
     Write-Output "Error: Could not import module '$steamModule'"
-    Exit 1
+    exit 1
 }
 
 $f22adfDir = Get-SteamGamePath 3146140
 
 if (-not $f22adfDir) {
     Write-Output "Error: F-22: Air Dominance Fighter is not installed"
-    Exit 1
+    exit 1
 }
 
 $directInputModule = Join-Path $PSScriptRoot ..\.lib\DirectInput
 try {
     Import-Module -Name $directInputModule -ErrorAction Stop
-} catch {
+}
+catch {
     Write-Output "Error: Could not import module '$directInputModule'"
-    Exit 1
+    exit 1
 }
 
 $vJoyDevice = Get-VJoyDevice
 
 if ($null -eq $vJoyDevice) {
     Write-Output 'Error: Could not find vJoy device'
-    Exit 1
+    exit 1
 }
 
 try {
@@ -57,10 +59,11 @@ try {
     $controllersCfgContent = $ControllersCfgFileTemplate -f $vJoyDevice.InstanceGuid.ToString().ToUpper()
     $controllersCfgContent | Set-Content -Path $controllersCfg -Encoding ASCII -NoNewline
     Write-Output "Wrote file: $controllersCfg"
-} catch {
+}
+catch {
     Write-Output "Error: Could not update file: $controllersCfg"
-    Exit 1
+    exit 1
 }
 
 Write-Output "`nF-22: Air Dominance Fighter is now fully configured!"
-Exit 0
+exit 0

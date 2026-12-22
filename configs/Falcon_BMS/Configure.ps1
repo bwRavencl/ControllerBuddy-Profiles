@@ -29,8 +29,9 @@ $bmsDir = (Get-ItemPropertyValue -Path $BmsRegistryKey -Name $BmsBaseDirRegistry
 
 if ($null -eq $bmsDir) {
     Write-Output "Error: $BmsFullName registry value '$BmsRegistryKey\$BmsBaseDirRegistryValue' does not exist"
-    Exit 1
-} else {
+    exit 1
+}
+else {
     $bmsDir = $bmsDir.TrimEnd('\')
 }
 
@@ -38,50 +39,51 @@ $bmsConfigDir = Join-Path $bmsDir User\Config
 
 if (-not (Test-Path $bmsConfigDir -PathType Container)) {
     Write-Output "Error: $BmsFullName config directory '$bmsConfigDir' does not exist"
-    Exit 1
+    exit 1
 }
 
 $falconBmsExe = Join-Path $bmsDir 'Bin\x64\Falcon BMS.exe'
 
 if (-not (Test-Path $falconBmsExe -PathType Leaf)) {
     Write-Output "Error: Falcon BMS executable '$falconBmsExe' does not exist"
-    Exit 1
+    exit 1
 }
 
 $falconBmsActualVersion = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($falconBmsExe).ProductVersion
 
 if ($falconBmsActualVersion -ne $BMSExeVersion) {
     Write-Output "Error: Falcon BMS version mismatch: required $BMSExeVersion but found $falconBmsActualVersion"
-    Exit 1
+    exit 1
 }
 
 $launcherExe = Join-Path $bmsDir Launcher\FalconBMS.Launcher.exe
 
 if (-not (Test-Path $launcherExe -PathType Leaf)) {
     Write-Output "Error: Launcher executable '$launcherExe' does not exist"
-    Exit 1
+    exit 1
 }
 
 $launcherActualVersion = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($launcherExe).ProductVersion
 
 if ($launcherActualVersion -ne $LauncherProductVersion) {
     Write-Output "Error: Launcher version mismatch: required $LauncherProductVersion but found $launcherActualVersion"
-    Exit 1
+    exit 1
 }
 
 $directInputModule = Join-Path $PSScriptRoot ..\.lib\DirectInput
 try {
     Import-Module -Name $directInputModule -ErrorAction Stop
-} catch {
+}
+catch {
     Write-Output "Error: Could not import module '$directInputModule'"
-    Exit 1
+    exit 1
 }
 
 $vJoyDevice = Get-VJoyDevice
 
 if ($null -eq $vJoyDevice) {
     Write-Output 'Error: Could not find vJoy device'
-    Exit 1
+    exit 1
 }
 
 try {
@@ -90,9 +92,10 @@ try {
     if (($null -eq $vJoyDeviceCapabilities.AxeCount) -or ($null -eq $vJoyDeviceCapabilities.ButtonCount) -or ($null -eq $vJoyDeviceCapabilities.PovCount)) {
         throw 'Incomplete vJoy device capabilities'
     }
-} catch {
+}
+catch {
     Write-Output 'Error: Could not read vJoy device capabilities'
-    Exit 1
+    exit 1
 }
 
 $schema_version = '2'
@@ -793,7 +796,7 @@ if (-not $isWine) {
 
         if ([System.Windows.MessageBox]::Show("There is currently no controller connected.`nTo retry, please connect your controller now.`n`nRetry?", 'No controller connected', [System.Windows.MessageBoxButton]::YesNo, [System.Windows.MessageBoxImage]::Warning) -ne [System.Windows.MessageBoxResult]::Yes) {
             Write-Output 'Error: No controller connected'
-            Exit 1
+            exit 1
         }
 
         $gamepadDevices = Get-GamepadDeviceList
@@ -821,9 +824,10 @@ if (-not (Test-Path -LiteralPath $jsonDir -PathType Container)) {
     try {
         New-Item -ItemType Directory -Path $jsonDir -ErrorAction Stop | Out-Null
         Write-Output "Created directory: $jsonDir"
-    } catch {
+    }
+    catch {
         Write-Output "Error: Could not create directory '$jsonDir'"
-        Exit 1
+        exit 1
     }
 }
 
@@ -840,9 +844,10 @@ function Write-VjoyDeviceBindingsFile {
     try {
         [System.IO.File]::WriteAllText($path, $Content, (New-Object System.Text.UTF8Encoding($false)))
         Write-Output "Wrote file: $path"
-    } catch {
+    }
+    catch {
         Write-Output "Error: Could not write file: $path"
-        Exit 1
+        exit 1
     }
 }
 
@@ -850,19 +855,19 @@ Write-VjoyDeviceBindingsFile 'F-16' $F16VjoyDeviceBindingsFileContent
 Write-VjoyDeviceBindingsFile 'F-15ABCD' $F15ABCDVjoyDeviceBindingsFileContent
 
 $gamepadInfos = @(foreach ($device in $gamepadDevices) {
-    if ([string]::IsNullOrEmpty($device.ProductName)) {
-        continue
-    }
+        if ([string]::IsNullOrEmpty($device.ProductName)) {
+            continue
+        }
 
-    $bytes = $device.ProductGuid.ToByteArray()
-    [pscustomobject]@{
-        Device = $device
-        PidVid = [BitConverter]::ToUInt16($bytes, 0).ToString('X4') + [BitConverter]::ToUInt16($bytes, 2).ToString('X4')
-        Seq = $null
-    }
-})
+        $bytes = $device.ProductGuid.ToByteArray()
+        [pscustomobject]@{
+            Device = $device
+            PidVid = [BitConverter]::ToUInt16($bytes, 0).ToString('X4') + [BitConverter]::ToUInt16($bytes, 2).ToString('X4')
+            Seq    = $null
+        }
+    })
 
-foreach ($group in @($gamepadInfos | Group-Object PidVid | Where-Object Count -gt 1)) {
+foreach ($group in @($gamepadInfos | Group-Object PidVid | Where-Object Count -GT 1)) {
     $sequenceNumber = 1
     foreach ($info in $group.Group) {
         $info.Seq = $sequenceNumber++
@@ -882,9 +887,10 @@ function Remove-BindingsJson {
         try {
             Remove-Item -LiteralPath $keyboardJson -Force -ErrorAction Stop
             Write-Output "Removed file: $keyboardJson"
-        } catch {
+        }
+        catch {
             Write-Output "Error: Could not remove file: $keyboardJson"
-            Exit 1
+            exit 1
         }
     }
 
@@ -896,9 +902,10 @@ function Remove-BindingsJson {
             try {
                 Remove-Item -LiteralPath $gamepadJson -Force -ErrorAction Stop
                 Write-Output "Removed file: $gamepadJson"
-            } catch {
+            }
+            catch {
                 Write-Output "Error: Could not remove file: $gamepadJson"
-                Exit 1
+                exit 1
             }
         }
     }
@@ -939,14 +946,16 @@ foreach ($launcherUserConfigFile in $launcherUserConfigFiles) {
             try {
                 $userConfigXml.Save($launcherUserConfigPath)
                 Write-Output "Wrote file: $launcherUserConfigPath"
-            } catch {
+            }
+            catch {
                 Write-Output "Error: Could not write file: $launcherUserConfigPath"
-                Exit 1
+                exit 1
             }
         }
-    } catch {
+    }
+    catch {
         Write-Output "Error: Could not process file: $launcherUserConfigPath"
-        Exit 1
+        exit 1
     }
 }
 
@@ -967,7 +976,7 @@ function Add-UserConfigLine {
         $parts = $settingLine.Split(' ', [System.StringSplitOptions]::RemoveEmptyEntries)
         if ($parts.Count -ne 3 -or $parts[0] -ne 'set') {
             Write-Output "Invalid user config line: $settingLine"
-            Exit 1
+            exit 1
         }
         $setVariableRegex = "^\s*set\s+$([regex]::Escape($parts[1]))\s"
 
@@ -1017,19 +1026,20 @@ function Add-UserConfigLine {
 $bmsUserConfigFile = Join-Path $bmsConfigDir 'Falcon BMS User.cfg'
 try {
     Add-UserConfigLine @($BMSUserConfigFileDisableXInputLine, $BMSUserConfigFileEnableMouseButton4Line)
-} catch {
+}
+catch {
     Write-Output "Error: Could not process file: $bmsUserConfigFile"
-    Exit 1
+    exit 1
 }
 
 $popFiles = Get-ChildItem "$bmsConfigDir" -Filter *.pop
 
 if ($popFiles.Count -eq 0) {
     Write-Output "Error: No .pop file found in '$bmsConfigDir' - launch $BmsFullName to generate it, then exit and rerun this script"
-    Exit 1
+    exit 1
 }
 
-$popFiles | Foreach-Object {
+$popFiles | ForEach-Object {
     $popFile = $_.FullName
 
     try {
@@ -1050,15 +1060,15 @@ $popFiles | Foreach-Object {
             }
             catch {
                 Write-Output "Error: Could not write file: $popFile"
-                Exit 1
+                exit 1
             }
         }
     }
     catch {
         Write-Output "Error: Could not process file: $popFile"
-        Exit 1
+        exit 1
     }
 }
 
 Write-Output "`n$BmsFullName is now fully configured!"
-Exit 0
+exit 0

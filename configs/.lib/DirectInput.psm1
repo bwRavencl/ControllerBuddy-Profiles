@@ -3,7 +3,8 @@ Export-ModuleMember -Variable WineHidJoystickGuidPart0
 
 if ((Test-Path 'HKCU:\Software\Wine') -and (Test-Path 'HKLM:\System\CurrentControlSet\Services\winebus')) {
     Set-Variable VjoyProductGuid -Option Constant -Value '56781234-0000-0000-0000-504944564944'
-} else {
+}
+else {
     Set-Variable VjoyProductGuid -Option Constant -Value 'bead1234-0000-0000-0000-504944564944'
 }
 
@@ -33,7 +34,7 @@ function Get-GamepadDeviceList {
 Get-KeyboardDevice returns the first DirectInput devices of type Keyboard.
 #>
 function Get-KeyboardDevice {
-    $DirectInput.GetDevices() | Where-Object { $_.Type -eq $KeyboardDeviceType } | Select-Object -first 1
+    $DirectInput.GetDevices() | Where-Object { $_.Type -eq $KeyboardDeviceType } | Select-Object -First 1
 }
 
 <#
@@ -42,7 +43,7 @@ function Get-KeyboardDevice {
 Get-VJoyDevice returns the first vJoy DirectInput device.
 #>
 function Get-VJoyDevice {
-    $DirectInput.GetDevices() | Where-Object { $_.ProductGuid -eq $VjoyProductGuid } | Select-Object -first 1
+    $DirectInput.GetDevices() | Where-Object { $_.ProductGuid -eq $VjoyProductGuid } | Select-Object -First 1
 }
 
 <#

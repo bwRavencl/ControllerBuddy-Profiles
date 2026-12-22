@@ -4,22 +4,23 @@ $fs9Dir = Join-Path $env:APPDATA Microsoft\FS9
 
 if (-not (Test-Path $fs9Dir -PathType Container)) {
     Write-Output "Error: Flight Simulator 2004 config directory '$fs9Dir' does not exist"
-    Exit 1
+    exit 1
 }
 
 $directInputModule = Join-Path $PSScriptRoot ..\.lib\DirectInput
 try {
     Import-Module -Name $directInputModule -ErrorAction Stop
-} catch {
+}
+catch {
     Write-Output "Error: Could not import module '$directInputModule'"
-    Exit 1
+    exit 1
 }
 
 $vJoyDevice = Get-VJoyDevice
 
 if ($null -eq $vJoyDevice) {
     Write-Output 'Error: Could not find vJoy device'
-    Exit 1
+    exit 1
 }
 
 $gamepadDevices = Get-GamepadDeviceList
@@ -30,7 +31,7 @@ if (-not (Test-Path -Path 'HKCU:\Software\Wine')) {
 
         if ([System.Windows.MessageBox]::Show("There is currently no controller connected.`nTo retry, please connect your controller now.`n`nRetry?", 'No controller connected', [System.Windows.MessageBoxButton]::YesNo, [System.Windows.MessageBoxImage]::Warning) -ne [System.Windows.MessageBoxResult]::Yes) {
             Write-Output 'Error: No controller connected'
-            Exit 1
+            exit 1
         }
 
         $gamepadDevices = Get-GamepadDeviceList
@@ -49,7 +50,7 @@ function Get-DeviceGuid {
 $fs9CfgFile = Join-Path $fs9Dir fs9.CFG
 if (-not (Test-Path $fs9CfgFile -PathType Leaf)) {
     Write-Output "Error: Flight Simulator 2004 config file '$fs9CfgFile' does not exist"
-    Exit 1
+    exit 1
 }
 
 try {
@@ -351,10 +352,11 @@ EYEPOINT_BACK=13,10
 
     Set-Content -Path $fs9CfgFile -Value $fs9CfgContent
     Write-Output "Updated file: $fs9CfgFile"
-} catch {
+}
+catch {
     Write-Output "Error: Could not update file: $fs9CfgFile"
-    Exit 1
+    exit 1
 }
 
 Write-Output "`nFlight Simulator 2004 is now fully configured!"
-Exit 0
+exit 0

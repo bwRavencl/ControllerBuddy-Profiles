@@ -117,35 +117,36 @@ $pilotsDir = Join-Path ([Environment]::GetFolderPath("MyDocuments")) Condor3\Pil
 
 if (-not (Test-Path $pilotsDir -PathType Container)) {
     Write-Output "Error: Condor 3 'Pilots' directory '$pilotsDir' does not exist"
-    Exit 1
+    exit 1
 }
 
 $pilotDirs = Get-ChildItem -Path $pilotsDir -Directory
 if ($pilotDirs.Count -eq 0) {
     Write-Output "Error: Condor 3 'Pilots' directory is empty"
-    Exit 1
+    exit 1
 }
 
 $directInputModule = Join-Path $PSScriptRoot ..\.lib\DirectInput
 try {
     Import-Module -Name $directInputModule -ErrorAction Stop
-} catch {
+}
+catch {
     Write-Output "Error: Could not import module '$directInputModule'"
-    Exit 1
+    exit 1
 }
 
 $keyboardDevice = Get-KeyboardDevice
 
 if ($null -eq $keyboardDevice) {
     Write-Output 'Error: Could not find keyboard device'
-    Exit 1
+    exit 1
 }
 
 $vJoyDevice = Get-VJoyDevice
 
 if ($null -eq $vJoyDevice) {
     Write-Output 'Error: Could not find vJoy device'
-    Exit 1
+    exit 1
 }
 
 function Get-DeviceHeader {
@@ -163,9 +164,10 @@ $pilotDirs | ForEach-Object {
     try {
         Set-Content -Path $controlsFile -Value "$(Get-DeviceHeader $keyboardDevice)$ControlsIniKeyboardAssignments`n$(Get-DeviceHeader $vJoyDevice)$ControlsIniVjoyAssignments"
         Write-Output "Wrote file: $controlsFile"
-    } catch {
+    }
+    catch {
         Write-Output "Error: Could not write file: $controlsFile"
-        Exit 1
+        exit 1
     }
 
     $setupFile = Join-Path $_.FullName Setup.ini
@@ -177,11 +179,12 @@ $pilotDirs | ForEach-Object {
 
         Add-Content -Path $setupFile -Value $SetupIniInputSection
         Write-Output "Updated file: $setupFile"
-    } catch {
+    }
+    catch {
         Write-Output "Error: Could not update file: $setupFile"
-        Exit 1
+        exit 1
     }
 }
 
 Write-Output "`nCondor 3 is now fully configured!"
-Exit 0
+exit 0

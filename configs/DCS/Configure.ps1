@@ -35,22 +35,23 @@ $dcsUserDir = Join-Path $savedGamesDir DCS
 
 if (-not (Test-Path $dcsUserDir -PathType Container)) {
     Write-Output "Error: DCS user directory '$dcsUserDir' does not exist"
-    Exit 1
+    exit 1
 }
 
 $directInputModule = Join-Path $PSScriptRoot ..\.lib\DirectInput
 try {
     Import-Module -Name $directInputModule -ErrorAction Stop
-} catch {
+}
+catch {
     Write-Output "Error: Could not import module '$directInputModule'"
-    Exit 1
+    exit 1
 }
 
 $vJoyDevice = Get-VJoyDevice
 
 if ($null -eq $vJoyDevice) {
     Write-Output 'Error: Could not find vJoy device'
-    Exit 1
+    exit 1
 }
 
 $isWine = Test-Path -Path 'HKCU:\Software\Wine'
@@ -62,7 +63,7 @@ if (-not $isWine) {
 
         if ([System.Windows.MessageBox]::Show("There is currently no controller connected.`nTo retry, please connect your controller now.`n`nRetry?", 'No controller connected', [System.Windows.MessageBoxButton]::YesNo, [System.Windows.MessageBoxImage]::Warning) -ne [System.Windows.MessageBoxResult]::Yes) {
             Write-Output 'Error: No controller connected'
-            Exit 1
+            exit 1
         }
 
         $gamepadDevices = Get-GamepadDeviceList
@@ -88,9 +89,10 @@ function Remove-DeviceCategory {
             try {
                 Remove-Item $categoryPath -Recurse -Force -ErrorAction Stop
                 Write-Output "Removed '$($layerDir.Name)\$DeviceCategory' directory: $categoryPath"
-            } catch {
+            }
+            catch {
                 Write-Output "Error: Could not remove '$($layerDir.Name)\$DeviceCategory' directory: $categoryPath"
-                Exit 1
+                exit 1
             }
         }
     }
@@ -110,7 +112,7 @@ function Copy-DiffLuaFile {
 
     if ($diffLuaFiles.count -eq 0) {
         Write-Output "Error: $Source file(s) are missing"
-        Exit 1
+        exit 1
     }
 
     foreach ($diffLuaFile in $diffLuaFiles) {
@@ -126,9 +128,10 @@ function Copy-DiffLuaFile {
             New-Item $destinationDir -ItemType 'directory' -Force | Out-Null
             Copy-Item $diffLuaFile.FullName $destinationFile -ErrorAction Stop
             Write-Output "Copied '$($diffLuaFile.Directory.Name)' input config to: $destinationFile"
-        } catch {
+        }
+        catch {
             Write-Output "Error: Could not copy '$($diffLuaFile.Directory.Name)' input config to: $destinationFile"
-            Exit 1
+            exit 1
         }
     }
 
@@ -152,10 +155,11 @@ function Get-DcsInstanceGuid {
 
     $guidParts = Split-InstanceGuid $Device
 
-    for ($i=0; $i -lt $guidParts.Count; $i++) {
+    for ($i = 0; $i -lt $guidParts.Count; $i++) {
         if ( $i -eq 2) {
             $guidParts[$i] = $guidParts[$i].ToLower()
-        } else {
+        }
+        else {
             $guidParts[$i] = $guidParts[$i].ToUpper()
         }
     }
@@ -202,27 +206,28 @@ return disabled
 
     New-Item -Path $disabledDevicesLuaFile -Value ($fileContent | Out-String) -Force | Out-Null
     Write-Output "Wrote file: $disabledDevicesLuaFile"
-} catch {
+}
+catch {
     Write-Output "Error: Could not write file: $disabledDevicesLuaFile"
-    Exit 1
+    exit 1
 }
 
 $optionsLuaFile = Join-Path $configDir options.lua
 if (-not (Test-Path $optionsLuaFile -PathType Leaf)) {
     Write-Output "Error: DCS options file '$optionsLuaFile' does not exist"
-    Exit 1
+    exit 1
 }
 
 $synchronizeControlsLine = Select-String -Path $optionsLuaFile -Pattern '^\s*\["synchronize_controls"\]'
 if ($null -eq $synchronizeControlsLine) {
     Write-Output "Error: DCS options file '$optionsLuaFile' is missing the 'synchronize_controls' line"
-    Exit 1
+    exit 1
 }
 
 $synchronizeControlsLineParts = $synchronizeControlsLine.Line -split '=', 2
 if ($synchronizeControlsLineParts.Count -ne 2) {
     Write-Output "Error: DCS options file '$optionsLuaFile' contains a malformed 'synchronize_controls' line"
-    Exit 1
+    exit 1
 }
 
 if (($synchronizeControlsLineParts[1].Trim() -replace ',') -ne 'true') {
@@ -233,11 +238,12 @@ if (($synchronizeControlsLineParts[1].Trim() -replace ',') -ne 'true') {
 
         New-Item -Path $optionsLuaFile -Value ($optionsLuaContent | Out-String) -Force | Out-Null
         Write-Output "Updated file: $optionsLuaFile"
-    } catch {
+    }
+    catch {
         Write-Output "Error: Could not update file: $optionsLuaFile"
-        Exit 1
+        exit 1
     }
 }
 
 Write-Output "`nDCS World is now fully configured!"
-Exit 0
+exit 0

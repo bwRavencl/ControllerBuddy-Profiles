@@ -4,22 +4,23 @@ $fsxDir = Join-Path $env:APPDATA Microsoft\FSX
 
 if (-not (Test-Path $fsxDir -PathType Container)) {
     Write-Output "Error: Flight Simulator X config directory '$fsxDir' does not exist"
-    Exit 1
+    exit 1
 }
 
 $directInputModule = Join-Path $PSScriptRoot ..\.lib\DirectInput
 try {
     Import-Module -Name $directInputModule -ErrorAction Stop
-} catch {
+}
+catch {
     Write-Output "Error: Could not import module '$directInputModule'"
-    Exit 1
+    exit 1
 }
 
 $vJoyDevice = Get-VJoyDevice
 
 if ($null -eq $vJoyDevice) {
     Write-Output 'Error: Could not find vJoy device'
-    Exit 1
+    exit 1
 }
 
 $gamepadDevices = Get-GamepadDeviceList
@@ -30,7 +31,7 @@ if (-not (Test-Path -Path 'HKCU:\Software\Wine')) {
 
         if ([System.Windows.MessageBox]::Show("There is currently no controller connected.`nTo retry, please connect your controller now.`n`nRetry?", 'No controller connected', [System.Windows.MessageBoxButton]::YesNo, [System.Windows.MessageBoxImage]::Warning) -ne [System.Windows.MessageBoxResult]::Yes) {
             Write-Output 'Error: No controller connected'
-            Exit 1
+            exit 1
         }
 
         $gamepadDevices = Get-GamepadDeviceList
@@ -1456,15 +1457,16 @@ try {
 
     Set-Content -Path $standardXmlFile -Value $standardXmlContent
     Write-Output "Wrote file: $standardXmlFile"
-} catch {
+}
+catch {
     Write-Output "Error: Could not write file: $fsxCfgFile"
-    Exit 1
+    exit 1
 }
 
 $fsxCfgFile = Join-Path $fsxDir fsx.CFG
 if (-not (Test-Path $fsxCfgFile -PathType Leaf)) {
     Write-Output "Error: Flight Simulator X config file '$fsxCfgFile' does not exist"
-    Exit 1
+    exit 1
 }
 
 try {
@@ -1490,10 +1492,11 @@ KBDRUD=64
 
     Set-Content -Path $fsxCfgFile -Value $fsxCfgContent
     Write-Output "Updated file: $fsxCfgFile"
-} catch {
+}
+catch {
     Write-Output "Error: Could not update file: $fsxCfgFile"
-    Exit 1
+    exit 1
 }
 
 Write-Output "`nFlight Simulator X is now fully configured!"
-Exit 0
+exit 0

@@ -23,7 +23,8 @@ function Get-SteamGamePath() {
                 $steamDir = $installPath
                 break
             }
-        } catch {}
+        }
+        catch {}
     }
 
     if (-not $steamDir) {

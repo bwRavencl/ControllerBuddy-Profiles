@@ -497,15 +497,15 @@ PANFOVInert = 1.000
 
 Set-Variable StartupCfgSectionPatches -Option Constant -Value @(
     @{
-        Section = 'force_feedback'
+        Section    = 'force_feedback'
         Properties = [ordered]@{ enabled = '0' }
     },
     @{
-        Section = 'graphics'
+        Section    = 'graphics'
         Properties = [ordered]@{ fullscreen = '0' }
     },
     @{
-        Section = 'input'
+        Section    = 'input'
         Properties = [ordered]@{
             mouse_plane_control = '0'
         }
@@ -521,39 +521,41 @@ if (-not ($il2Dir -and (Test-Path $il2Dir))) {
     $steamModule = Join-Path $PSScriptRoot ..\.lib\Steam
     try {
         Import-Module -Name $steamModule -ErrorAction Stop
-    } catch {
+    }
+    catch {
         Write-Output "Error: Could not import module '$steamModule'"
-        Exit 1
+        exit 1
     }
     $il2Dir = Get-SteamGamePath 307960
 }
 
 if (-not $il2Dir) {
     Write-Output "Error: IL-2 Sturmovik Great Battles is not installed"
-    Exit 1
+    exit 1
 }
 
 $il2DataDir = Join-Path $il2Dir data
-$il2InputDir =  Join-Path $il2DataDir input
+$il2InputDir = Join-Path $il2DataDir input
 
 if (-not (Test-Path $il2InputDir -PathType Container)) {
     Write-Output "Error: IL-2 Sturmovik Great Battles input directory '$il2InputDir' does not exist"
-    Exit 1
+    exit 1
 }
 
 $directInputModule = Join-Path $PSScriptRoot ..\.lib\DirectInput
 try {
     Import-Module -Name $directInputModule -ErrorAction Stop
-} catch {
+}
+catch {
     Write-Output "Error: Could not import module '$directInputModule'"
-    Exit 1
+    exit 1
 }
 
 $vJoyDevice = Get-VJoyDevice
 
 if ($null -eq $vJoyDevice) {
     Write-Output 'Error: Could not find vJoy device'
-    Exit 1
+    exit 1
 }
 
 $guidParts = ($vJoyDevice.InstanceGuid.ToString().ToLower() -split '-', 4)
@@ -567,9 +569,10 @@ $devicesTxtContent = "configId,guid,model|`r`r`n0," + $([uri]::EscapeUriString("
 try {
     Get-ChildItem -Path $il2InputDir -File -Depth 0 | Remove-Item
     Write-Output "Cleared IL-2 Sturmovik Great Battles input directory '$il2InputDir'"
-} catch {
+}
+catch {
     Write-Output "Error: Could not clear IL-2 Sturmovik Great Battles input directory '$il2InputDir'"
-    Exit 1
+    exit 1
 }
 
 Write-Output ''
@@ -585,9 +588,10 @@ function Write-ConfigFile {
     try {
         Set-Content -Path $Path -Value $Content -NoNewline
         Write-Output "Wrote file: $Path"
-    } catch {
+    }
+    catch {
         Write-Output "Error: Could not write file: $Path"
-        Exit 1
+        exit 1
     }
 }
 
@@ -612,20 +616,22 @@ try {
 
         $startupCfgContent = if ($startupCfgContent -match $sectionPattern) {
             [regex]::Replace($startupCfgContent, $sectionPattern, [System.Text.RegularExpressions.MatchEvaluator] {
-                param($match)
+                    param($match)
 
-                $section = $match.Value
-                foreach ($property in $patch.Properties.GetEnumerator()) {
-                    $propertyPattern = "(?m)^\s*$($property.Key)\s*=\s*[^\r\n]+"
-                    $section = if ($section -match $propertyPattern) {
-                        $section -replace $propertyPattern, "`t$($property.Key) = $($property.Value)"
-                    } else {
-                        $section -replace '(?m)^\[END\]$', "`t$($property.Key) = $($property.Value)`r`n[END]"
+                    $section = $match.Value
+                    foreach ($property in $patch.Properties.GetEnumerator()) {
+                        $propertyPattern = "(?m)^\s*$($property.Key)\s*=\s*[^\r\n]+"
+                        $section = if ($section -match $propertyPattern) {
+                            $section -replace $propertyPattern, "`t$($property.Key) = $($property.Value)"
+                        }
+                        else {
+                            $section -replace '(?m)^\[END\]$', "`t$($property.Key) = $($property.Value)`r`n[END]"
+                        }
                     }
-                }
-                $section
-            })
-        } else {
+                    $section
+                })
+        }
+        else {
             $propertyLines = ($patch.Properties.GetEnumerator() | ForEach-Object { "`t$($_.Key) = $($_.Value)" }) -join "`r`n"
             $trimmed = $startupCfgContent.TrimEnd()
             $separator = if ($trimmed) { "`r`n`r`n" } else { "`r`n" }
@@ -635,10 +641,11 @@ try {
 
     New-Item $startupCfg -Value $startupCfgContent -Force | Out-Null
     Write-Output "Updated file: $startupCfg"
-} catch {
+}
+catch {
     Write-Output "Error: Could not update file: $startupCfg"
-    Exit 1
+    exit 1
 }
 
 Write-Output "`nIL-2 Sturmovik Great Battles is now fully configured!"
-Exit 0
+exit 0
