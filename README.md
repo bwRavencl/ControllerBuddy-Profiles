@@ -102,6 +102,37 @@ ControllerBuddy-Profiles makes use of these awesome software technologies and li
 - [PowerShell](https://microsoft.com/PowerShell)
 - [SharpDX](https://github.com/sharpdx/SharpDX)
 
+## 🛠️ Development
+
+The project includes a [dev container](https://containers.dev) configuration which includes PowerShell 7+ and the [PSScriptAnalyzer](https://github.com/powershell/psscriptanalyzer) module for static code analysis.
+
+To use the container with the [dev container CLI](https://github.com/devcontainers/cli), follow these steps:
+
+1. Create and start the container:
+
+    ```sh
+    devcontainer up
+    ```
+
+2. To run the formatter:
+
+    ```sh
+    devcontainer exec pwsh -Command '
+      foreach ($file in Get-ChildItem configs/.lib/*.psm1, configs/*/*.ps1 | Where-Object Length) {
+        Set-Content $file -NoNewline -Value (Invoke-Formatter (Get-Content $file -Raw))
+      }
+    '
+    ```
+
+3. To run the PowerShell linter:
+
+    ```sh
+    devcontainer exec pwsh -Command '
+      Invoke-ScriptAnalyzer -Path configs/.lib/*.psm1
+      Invoke-ScriptAnalyzer -Path configs/*/*.ps1
+    '
+    ```
+
 ## ⚖️ License
 
 [CC0 1.0 Universal](LICENSE)
