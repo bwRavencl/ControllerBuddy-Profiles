@@ -76,6 +76,8 @@ jobs:
             done
           done
 
+          sleep 5
+
           for file in ControllerBuddy-Profiles/*.json
           do
             if [ ! -s "ControllerBuddy-Pages/profiles/$(basename "$file" .json).html" ]
