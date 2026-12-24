@@ -172,6 +172,14 @@ local diff = {
 			},
 			["name"] = "UHF Radio Microphone Button (call radio menu)",
 		},
+		["d3002pnilunilcd44vd1vpnilvunil"] = {
+			["added"] = {
+				[1] = {
+					["key"] = "JOY_BTN9",
+				},
+			},
+			["name"] = "Toggle helmet visor",
+		},
 		["d3014pnilu3014cd15vd1vpnilvu0"] = {
 			["added"] = {
 				[1] = {

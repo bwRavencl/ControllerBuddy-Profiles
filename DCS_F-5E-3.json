@@ -1483,21 +1483,14 @@
         ],
         "12": [
           {
-            "type": "de.bwravencl.controllerbuddy.input.action.ButtonToKeyAction",
+            "type": "de.bwravencl.controllerbuddy.input.action.ButtonToButtonAction",
             "data": {
+              "buttonId": 8,
               "delay": 0,
-              "keystroke": {
-                "keyCodes": [
-                  "F4"
-                ],
-                "modifierCodes": [
-                  "L Shift"
-                ]
-              },
-              "activation": "ON_PRESS",
+              "activation": "WHILE_PRESSED",
               "minActivationInterval": 0,
               "maxActivationInterval": 0,
-              "description": "F4 Arcade Chase view"
+              "description": "Toggle helmet visor"
             }
           }
         ],
@@ -1538,7 +1531,7 @@
           }
         ]
       },
-      "description": "View / Eject",
+      "description": "View / Visor / Eject",
       "uuid": "bdcdac57-9f20-4e59-ad7b-47f7bc65f92a"
     }
   ],
